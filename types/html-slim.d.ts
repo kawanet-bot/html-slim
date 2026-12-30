@@ -61,6 +61,14 @@ export namespace Slim {
          * @default true
          */
         space?: boolean
+
+        /**
+         * Indent the result to make it easy to read.
+         * The number of spaces per level, from 0 to 10. No indentation with `0`.
+         * With an array of options, the last `indent` applies to the final result.
+         * @default 0
+         */
+        indent?: number
     }
 }
 

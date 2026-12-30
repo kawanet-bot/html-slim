@@ -4,6 +4,7 @@ import type {ChildNode, Comment, Document, Element, Node, NodeWithChildren, Text
 import type * as declared from "html-slim"
 import {parseDocument} from "htmlparser2"
 import {keepSpace} from "./elements.ts"
+import {getIndent, indentDocument} from "./indent.ts"
 
 const isElement = (node: Node): node is Element => (node.nodeType === 1)
 const isText = (node: Node): node is Text => (node.nodeType === 3)
@@ -34,7 +35,12 @@ const toTestable = (v: string | Testable | undefined): Testable | undefined => {
 }
 
 export const slim: typeof declared.slim = (option) => {
-    const transformers = (Array.isArray(option) ? option.length ? option : [{}] : [option || {}]).map(getTransformFn)
+    const options = Array.isArray(option) ? option.length ? option : [{}] : [option || {}]
+    const transformers = options.map(getTransformFn)
+
+    // Any later transform would collapse the indentation, so this one goes last.
+    const indent = getIndent(options)
+    if (indent) transformers.push(doc => indentDocument(doc, indent))
 
     return (input) => {
         const doc = parseDocument(input)

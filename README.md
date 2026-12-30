@@ -28,6 +28,9 @@ const slimFn = slim({
   // removing spaces and comments per default
   space: true,
   comment: true,
+
+  // indenting the result to make it easy to read
+  indent: 2,
 });
 
 const compactHtml = slimFn(originalHtml);
