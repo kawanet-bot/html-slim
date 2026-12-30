@@ -57,7 +57,9 @@
     "dist/html-slim.min.js",
     "dist/html-slim.mjs",
     "dist/package.json",
+    "src/elements.ts",
     "src/html-slim.ts",
+    "src/indent.ts",
     "types/*.d.ts"
   ],
   "homepage": "https://github.com/kawanet/html-slim#readme",

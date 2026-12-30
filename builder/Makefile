@@ -24,10 +24,10 @@ CLI_CONFIG := ./rollup-cli.config.ts
 BROWSER_TEST_CONFIG := ./rollup-browser-test.config.ts
 BUILDER_TEST_CONFIG := ./rollup-builder-test.config.ts
 
-MJS_MAX_BYTES := 10000
+MJS_MAX_BYTES := 30000
 MINJS_MAX_BYTES := 120000
 CLI_MAX_BYTES := 5000
-TEST_MAX_BYTES := 30000
+TEST_MAX_BYTES := 60000
 
 ALL := $(MJS_DST) $(MINJS_DST) $(CLI_DST)
 

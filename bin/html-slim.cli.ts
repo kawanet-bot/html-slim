@@ -27,6 +27,7 @@ async function readStdin() {
         className: S,
         selector: S,
         space: B,
+        indent: S,
     }
 
     const options: ParseArgsOptionsConfig = {}
@@ -62,6 +63,11 @@ async function readStdin() {
     if (values.ldjson != null) {
         params.ldJson = !!values.ldjson
         delete (params as any).ldjson
+    }
+
+    if (values.indent != null) {
+        // slim() rejects anything but digits, and shows it as typed.
+        params.indent = (/^\d+$/.test(values.indent as string) ? Number(values.indent) : values.indent) as number
     }
 
     const slimFn = slim(params)
