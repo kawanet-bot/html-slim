@@ -7,10 +7,10 @@ import {blockElements, framedElements, hiddenElements, keepSpace} from "./elemen
 const INDENT_MAX = 10
 
 interface Flow {
-    /** Whitespace before the node does not show. Unset when the node itself does not show. */
+    /** Whitespace before the node does not show. Unset when the node is hidden or floats. */
     before?: boolean
 
-    /** Whitespace after the node does not show. Unset when the node itself does not show. */
+    /** Whitespace after the node does not show. Unset when the node is hidden or floats. */
     after?: boolean
 
     /** The node takes several lines. */
@@ -18,6 +18,12 @@ interface Flow {
 }
 
 const isText = (node: ChildNode): node is Text => (node.type === ElementType.Text)
+
+// hidden="until-found" keeps the place of the element.
+const isHidden = ({name, attribs}: Element): boolean => (hiddenElements.has(name) || attribs.popover != null ||
+    (attribs.hidden != null && attribs.hidden.toLowerCase() !== "until-found"))
+
+const isFloat = ({name, attribs}: Element): boolean => (name === "table" && /^(left|right)$/i.test(attribs.align ?? ""))
 
 const createText = (data: string) => ({type: ElementType.Text, data} as Text)
 
@@ -50,7 +56,7 @@ const formatNode = (node: ChildNode, newline: string, indent: string): Flow => {
     const {name} = node as Element
     const flow = keepSpace.has(name) ? {multiline: false} : formatChildren(node, newline + indent, newline, indent)
 
-    if (hiddenElements.has(name)) return {multiline: flow.multiline}
+    if (isHidden(node as Element) || isFloat(node as Element)) return {multiline: flow.multiline}
     if (blockElements.has(name)) return {before: true, after: true, multiline: true}
     if (framedElements.has(name)) return {before: false, after: false, multiline: flow.multiline}
     return flow

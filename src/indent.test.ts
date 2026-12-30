@@ -117,6 +117,20 @@ describe("indent: whitespace that shows", () => {
         ))
     })
 
+    it("adds none around a block that takes no place in the text", () => {
+        for (const block of [
+            `<div hidden>x</div>`,
+            `<section hidden=""><p>x</p></section>`,
+            `<div popover>x</div>`,
+            `<table align="left"><tr><td>x</td></tr></table>`,
+            `<table align="RIGHT"><tr><td>x</td></tr></table>`,
+        ]) {
+            assert.match(indented(`<div>a${block}b</div>`), /a<[^]*>b/)
+            assert.match(indented(`<div>a ${block}b</div>`), /a <[^]*>b/)
+            assert.match(indented(`<div>a${block} b</div>`), /a<[^]*> b/)
+        }
+    })
+
     it("keeps a line break in text", () => {
         assert.equal(indented(`<p>one\ntwo <b>three</b>\n<i>four</i></p>`), lines(
             `<p>`,
@@ -145,6 +159,8 @@ describe("indent: whitespace that shows", () => {
 
 describe("indent: whitespace that does not show", () => {
     const indented = slim({indent: 2})
+
+    const unchanged = (html: string) => assert.equal(indented(html), html + "\n")
 
     it("removes spaces at the edges of a block", () => {
         assert.equal(indented(`<p> <b>a</b> </p>`), `<p><b>a</b></p>\n`)
@@ -176,6 +192,27 @@ describe("indent: whitespace that does not show", () => {
             `  <script>1</script>`,
             `  <script>2</script>`,
             `</body>`,
+        ))
+    })
+
+    it("breaks lines around hidden=\"until-found\" as usual", () => {
+        assert.equal(indented(`<div>a<div hidden="until-found">b</div>c</div>`), lines(
+            `<div>`,
+            `  a`,
+            `  <div hidden="until-found">b</div>`,
+            `  c`,
+            `</div>`,
+        ))
+        unchanged(`<p>a<b hidden="until-found">b</b>c</p>`)
+    })
+
+    it("breaks lines around a hidden block next to another block", () => {
+        assert.equal(indented(`<div><p>a</p><div hidden>b</div>c</div>`), lines(
+            `<div>`,
+            `  <p>a</p>`,
+            `  <div hidden>b</div>`,
+            `  c`,
+            `</div>`,
         ))
     })
 
