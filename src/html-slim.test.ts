@@ -337,6 +337,34 @@ const noSpace = (html: string) => html
         })
     })
 
+    describe('whitespace in <pre>', () => {
+        const unchanged = (html: string) => assert.equal(slim()(html), html)
+
+        it('nested element', () => {
+            unchanged(`<pre><code>if (a) {\n    b\n\n    c\n}</code></pre>`)
+        })
+
+        it('text before and after an element', () => {
+            unchanged(`<pre>if (a) {\n    <b>b</b>\n    <i>c</i>  d\n}</pre>`)
+        })
+
+        it('element with whitespace only', () => {
+            unchanged(`<pre><b>a</b>\n<i>    </i><b>b</b></pre>`)
+        })
+
+        it('text around a removed comment', () => {
+            assert.equal(slim()(`<pre>a\n  <!-- x -->\n  <b>b</b></pre>`), `<pre>a\n  \n  <b>b</b></pre>`)
+        })
+
+        it('blank lines at the end', () => {
+            assert.equal(slim()(`<pre>a\n  b\n  \n\n</pre>`), `<pre>a\n  b\n</pre>`)
+        })
+
+        it('outside of <pre>', () => {
+            assert.equal(slim()(`<div><pre><b>\n  a</b></pre>\n  <b>  b</b></div>`), `<div><pre><b>\n  a</b></pre>\n<b> b</b></div>`)
+        })
+    })
+
     describe('encodeEntities', () => {
         // language=HTML
         const html = `&lt;span&gt;ＵＴＦ８&lt;/span&gt;`

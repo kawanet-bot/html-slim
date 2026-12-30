@@ -100,8 +100,9 @@ const getTransformFn = (options: declared.Slim.Options) => {
         })
     }
 
-    function slimNode(node: NodeWithChildren): void {
+    function slimNode(node: NodeWithChildren, inKeepSpace = false): void {
         const {children} = node
+        const isKeepSpace = inKeepSpace || !!keepSpace[(node as Element).name]
         const deleting: number[] = []
 
         /**
@@ -119,7 +120,7 @@ const getTransformFn = (options: declared.Slim.Options) => {
                 (removeComment && isComment(child))) {
                 deleting.push(i)
             } else if (isNodeWithChildren(child)) {
-                slimNode(child) // recursive call
+                slimNode(child, isKeepSpace) // recursive call
             }
         }
 
@@ -168,8 +169,11 @@ const getTransformFn = (options: declared.Slim.Options) => {
                     /**
                      * delete spaces
                      */
-                    if (keepSpace[(node as Element).name]) {
-                        child.data = child.data.replace(/[ \t\r\n]*[\r\n][ \t\r\n]*$/g, "\n")
+                    if (isKeepSpace) {
+                        // only the very end of the outermost element is free to shrink
+                        if (!inKeepSpace && !next) {
+                            child.data = child.data.replace(/[ \t\r\n]*[\r\n][ \t\r\n]*$/g, "\n")
+                        }
                     } else {
                         child.data = child.data
                             .replace(/[ \t\r\n]*[\r\n][ \t\r\n]*/g, "\n")
@@ -183,7 +187,7 @@ const getTransformFn = (options: declared.Slim.Options) => {
             /**
              * delete leading spaces
              */
-            if (!others) {
+            if (!others && !inKeepSpace) {
                 const first = children[0]
                 if (first && isText(first) && first.data !== "" && !/[^ \t\r\n]/.test(first.data)) {
                     first.data = ""
