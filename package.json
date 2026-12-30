@@ -57,6 +57,7 @@
     "dist/html-slim.min.js",
     "dist/html-slim.mjs",
     "dist/package.json",
+    "src/elements.ts",
     "src/html-slim.ts",
     "types/*.d.ts"
   ],

@@ -3,6 +3,7 @@ import {render} from "dom-serializer"
 import type {ChildNode, Comment, Document, Element, Node, NodeWithChildren, Text} from "domhandler"
 import type * as declared from "html-slim"
 import {parseDocument} from "htmlparser2"
+import {keepSpace} from "./elements.ts"
 
 const isElement = (node: Node): node is Element => (node.nodeType === 1)
 const isText = (node: Node): node is Text => (node.nodeType === 3)
@@ -20,13 +21,6 @@ const isPreloadScript = (node: Element): boolean => (isPreload(node) && node.att
 const isStyle = (node: Element): boolean => (node.name === "style")
 const isLinkStylesheet = (node: Element): boolean => (isLink(node) && node.attribs.rel?.toLowerCase() === "stylesheet")
 const isPreloadStyle = (node: Element): boolean => (isPreload(node) && node.attribs.as?.toLowerCase() === "style")
-
-const keepSpace: Record<string, 1> = {
-    pre: 1,
-    script: 1,
-    style: 1,
-    textarea: 1,
-}
 
 type Testable = {test(name: string): boolean}
 
@@ -102,7 +96,7 @@ const getTransformFn = (options: declared.Slim.Options) => {
 
     function slimNode(node: NodeWithChildren, inKeepSpace = false): void {
         const {children} = node
-        const isKeepSpace = inKeepSpace || !!keepSpace[(node as Element).name]
+        const isKeepSpace = inKeepSpace || keepSpace.has((node as Element).name)
         const deleting: number[] = []
 
         /**
