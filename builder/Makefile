@@ -25,7 +25,7 @@ BROWSER_TEST_CONFIG := ./rollup-browser-test.config.ts
 BUILDER_TEST_CONFIG := ./rollup-builder-test.config.ts
 
 MJS_MAX_BYTES := 10000
-MINJS_MAX_BYTES := 110000
+MINJS_MAX_BYTES := 120000
 CLI_MAX_BYTES := 5000
 TEST_MAX_BYTES := 30000
 

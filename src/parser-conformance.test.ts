@@ -33,6 +33,15 @@ describe("parser conformance", () => {
         assert.equal(plain(`<svg><![CDATA[ x ]]></svg>`), `<svg> x </svg>`)
     })
 
+    // The notation depends on the entities release, so both builds have to use the same one.
+    it("leaves < and > in attribute values as they are", () => {
+        assert.equal(plain(`<p title="<b>">a</p>`), `<p title="<b>">a</p>`)
+    })
+
+    it("writes non-ASCII text in foreign elements as hexadecimal references", () => {
+        assert.equal(plain(`<svg><text>\u65e5</text></svg>`), `<svg><text>&#x65e5;</text></svg>`)
+    })
+
     it("normalises <image> to <img>", () => {
         assert.equal(plain(`<div><image src="a.png"></div>`), `<div><img src="a.png"></div>`)
     })

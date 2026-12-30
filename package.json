@@ -16,18 +16,18 @@
     "htmlparser2": "^12.0.0"
   },
   "devDependencies": {
-    "@rollup/plugin-alias": "^6.0.1",
-    "@rollup/plugin-commonjs": "^29.0.3",
-    "@rollup/plugin-multi-entry": "^7.1.0",
-    "@rollup/plugin-node-resolve": "^16.0.3",
-    "@rollup/plugin-sucrase": "^5.1.0",
-    "@rollup/plugin-terser": "^1.0.2",
-    "@types/node": "^24.19.2",
+    "@rollup/plugin-alias": "^6.1.0",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-multi-entry": "^7.2.0",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-sucrase": "^5.2.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@types/node": "^24.19.5",
     "domhandler": "^6.0.1",
     "playwright-js-cli": "^0.1.0",
-    "rollup": "^4.68.2",
-    "terser": "^5.51.2",
-    "ts-refine": "^0.6.3",
+    "rollup": "^4.71.1",
+    "terser": "^5.51.4",
+    "ts-refine": "^0.6.4",
     "typescript": "^6.0.3"
   },
   "devEngines": {
